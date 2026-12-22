@@ -14,7 +14,7 @@
 /* Hallmark · waive 59 · six full-screen sections · every section is one full-bleed screen of its own colour; the gap is the colour change, not spacing */
 /* Hallmark · dismissed F4 · .btn--ink is the primary button on the marigold Interval, where the marigold .btn--primary would vanish */
 /* Hallmark · waive 28b · the dialog player video is filled on demand from a reel button · it sits below the fold, opens on click and is never the LCP */
-@import url("./tokens.css?v=85");
+@import url("./tokens.css?v=90");
 @import url("./base.css?v=26");
 
 html { scroll-padding-top: calc(var(--nav-h) + var(--space-md)); -webkit-tap-highlight-color: transparent; }
@@ -260,6 +260,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--space-md)); -webkit-tap-hig
 .orbit__card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; transition: scale var(--dur-short) var(--ease-out); }
 .orbit__card::after { content: ""; position: absolute; inset: 0; background: var(--color-ink); opacity: var(--d, 0); pointer-events: none; }
 .orbit__card--wide { width: calc(var(--ocw, 120px) * 1.6); aspect-ratio: 4 / 3; margin: calc(var(--ocw, 120px) * -0.6) 0 0 calc(var(--ocw, 120px) * -0.8); }
+@media (max-width: 639.98px) { .orbit__card--wide { width: calc(var(--ocw, 120px) * 1.4); margin: calc(var(--ocw, 120px) * -0.525) 0 0 calc(var(--ocw, 120px) * -0.7); } }
 .orbit__card:hover img { scale: 1.045; }
 .orbit__card:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 /* The globe carries the photographs too, so with it on the grid has nothing left to show */

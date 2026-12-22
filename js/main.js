@@ -257,17 +257,17 @@ if (!calm && gallery) {
     b.addEventListener('blur', () => { if (focusOn === b) focusOn = null; });
     return b;
   });
-  let R = 300, focusOn = null, persp = 1150;
+  let R = 300, focusOn = null, persp = 1150, phone = false;
   gallery.classList.add('has-orbit');
   let tx = 0, ty = 0, px = 0, py = 0, lastPar = '', lastK = [];   // cursor parallax on the title: target and eased position, -1..1
   const layout = () => {
     const w = innerWidth;
-    const phone = w < 640;
-    R = Math.round(Math.max(140, Math.min(420, w * (phone ? 0.52 : 0.32), innerHeight * 0.44)));
-    const cw = Math.round(R * (phone ? 0.46 : 0.29));   // small enough that neighbours never cut through each other
+    phone = w < 640;
+    R = Math.round(Math.max(140, Math.min(420, w * (phone ? 0.5 : 0.32), innerHeight * 0.44)));
+    const cw = Math.round(R * (phone ? 0.47 : 0.29));   // small enough that neighbours never cut through each other
     orbit.style.setProperty('--ocw', cw + 'px');
     orbit.style.setProperty('--orbit-h', Math.round(2 * R + cw * 1.6) + 'px');
-    persp = w < 640 ? 760 : 1150;
+    persp = phone ? 1000 : 1150;
     orbit.style.setProperty('--orbit-p', persp + 'px');
     orbit.style.setProperty('--hw', Math.round(R * 1.4) + 'px');
     orbit.style.setProperty('--ofs', Math.round(R * 0.2) + 'px');
@@ -276,13 +276,29 @@ if (!calm && gallery) {
     if (narrow && head.parentNode === hw) { orbit.before(head); head.classList.add('head--above'); }
     else if (!narrow && head.parentNode !== hw) { hw.append(head); head.classList.remove('head--above'); }
     if (narrow) { lastPar = ''; lastK = []; hw.style.translate = ''; head.style.removeProperty('--kx'); head.style.removeProperty('--ky'); }
-    // Phones show each item twice, not three times, so every card can be bigger; the rest spread evenly over the globe
-    const n = phone ? posters.length * 2 : N;
+    // Laptop: cards scattered evenly over the whole globe, so near ones pass over far ones (Harsh wants that overlap).
+    // Phones: three rings of flat tiles, each inside its own cell (sizes from tools/rings.cjs), so images never cover each other;
+    // the order keeps the two landscape photographs apart.
+    const spots = new Map();
+    if (phone) {
+      const order = [0, 1, 5, 2, 3, 6, 4];
+      [[5, 46, 0.5], [7, 0, 0], [5, -46, 0.5]].forEach(([count, lat, turn]) => {
+        for (let j = 0; j < count; j++) {
+          const k = spots.size, la = lat * Math.PI / 180, lo = (j / count + turn) * 2 * Math.PI;
+          spots.set(order[k % 7] + 7 * Math.floor(k / 7), { x: Math.cos(la) * Math.sin(lo), y: Math.sin(la), z: Math.cos(la) * Math.cos(lo) });
+        }
+      });
+    } else {
+      cards.forEach((c, i) => {
+        const y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(Math.max(0, 1 - y * y)), th = i * GA;
+        spots.set(i, { x: Math.cos(th) * rad, y, z: Math.sin(th) * rad });
+      });
+    }
     cards.forEach((c, i) => {
-      c.style.display = i < n ? '' : 'none';
-      const k = Math.min(i, n - 1), y = 1 - (k / (n - 1)) * 2, rad = Math.sqrt(Math.max(0, 1 - y * y)), th = k * GA;
-      const x = Math.cos(th) * rad, z = Math.sin(th) * rad;
-      c._v = { x, y, z };
+      const spot = spots.get(i);
+      c.style.display = spot ? '' : 'none';
+      if (spot) c._v = spot; else c._v = c._v || { x: 0, y: 0, z: -1 };
+      const { x, y, z } = c._v;
       const lat = Math.asin(y) * 180 / Math.PI, lon = Math.atan2(x, z) * 180 / Math.PI;
       c.style.transform = `translate3d(${(x * R).toFixed(1)}px, ${(-y * R).toFixed(1)}px, ${(z * R).toFixed(1)}px) rotateY(${lon.toFixed(2)}deg) rotateX(${lat.toFixed(2)}deg)`;
     });
@@ -325,7 +341,8 @@ if (!calm && gallery) {
       if (d !== c._d) { c._d = d; c.style.setProperty('--d', d); }
       // A poster turned edge-on (at the globe's rim) fades out, so it never shows as a thin sliver
       const x2 = x * cy + z1 * sy, vx2 = -x2 * R, vy2 = -y1 * R, vz2 = persp - zf * R;
-      const face = Math.abs(x2 * vx2 + y1 * vy2 + zf * vz2) / Math.hypot(vx2, vy2, vz2);   // how squarely the poster faces the camera
+      const facing = (x2 * vx2 + y1 * vy2 + zf * vz2) / Math.hypot(vx2, vy2, vz2), face = phone ? facing : Math.abs(facing);   // phones hide cards turned away
+        // how squarely the poster faces the camera
       const edge = Math.min(1, Math.max(0, (face - 0.12) / 0.25)), o = (edge * edge * (3 - 2 * edge)).toFixed(2);
       if (o !== c._o) { c._o = o; c.style.opacity = o; c.style.visibility = o === '0.00' ? 'hidden' : ''; }
       const near = zf > 0;                                    // which side of the title this poster is on
