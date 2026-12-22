@@ -252,8 +252,6 @@ if (!calm && gallery) {
     else { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
     const img = document.createElement('img'); img.src = src.querySelector('img').getAttribute('src'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
     b.append(img); world.append(b);
-    const y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(Math.max(0, 1 - y * y)), th = i * GA;
-    b._v = { x: Math.cos(th) * rad, y, z: Math.sin(th) * rad };
     b.addEventListener('click', () => { if (moved < 7) src.click(); });
     b.addEventListener('focus', () => { focusOn = b; });
     b.addEventListener('blur', () => { if (focusOn === b) focusOn = null; });
@@ -264,8 +262,9 @@ if (!calm && gallery) {
   let tx = 0, ty = 0, px = 0, py = 0, lastPar = '', lastK = [];   // cursor parallax on the title: target and eased position, -1..1
   const layout = () => {
     const w = innerWidth;
-    R = Math.round(Math.max(140, Math.min(420, w * (w < 640 ? 0.44 : 0.32), innerHeight * 0.44)));
-    const cw = Math.round(R * (w < 640 ? 0.32 : 0.29));   // small enough that neighbours never cut through each other
+    const phone = w < 640;
+    R = Math.round(Math.max(140, Math.min(420, w * (phone ? 0.52 : 0.32), innerHeight * 0.44)));
+    const cw = Math.round(R * (phone ? 0.46 : 0.29));   // small enough that neighbours never cut through each other
     orbit.style.setProperty('--ocw', cw + 'px');
     orbit.style.setProperty('--orbit-h', Math.round(2 * R + cw * 1.6) + 'px');
     persp = w < 640 ? 760 : 1150;
@@ -277,8 +276,13 @@ if (!calm && gallery) {
     if (narrow && head.parentNode === hw) { orbit.before(head); head.classList.add('head--above'); }
     else if (!narrow && head.parentNode !== hw) { hw.append(head); head.classList.remove('head--above'); }
     if (narrow) { lastPar = ''; lastK = []; hw.style.translate = ''; head.style.removeProperty('--kx'); head.style.removeProperty('--ky'); }
-    cards.forEach((c) => {
-      const { x, y, z } = c._v;
+    // Phones show each item twice, not three times, so every card can be bigger; the rest spread evenly over the globe
+    const n = phone ? posters.length * 2 : N;
+    cards.forEach((c, i) => {
+      c.style.display = i < n ? '' : 'none';
+      const k = Math.min(i, n - 1), y = 1 - (k / (n - 1)) * 2, rad = Math.sqrt(Math.max(0, 1 - y * y)), th = k * GA;
+      const x = Math.cos(th) * rad, z = Math.sin(th) * rad;
+      c._v = { x, y, z };
       const lat = Math.asin(y) * 180 / Math.PI, lon = Math.atan2(x, z) * 180 / Math.PI;
       c.style.transform = `translate3d(${(x * R).toFixed(1)}px, ${(-y * R).toFixed(1)}px, ${(z * R).toFixed(1)}px) rotateY(${lon.toFixed(2)}deg) rotateX(${lat.toFixed(2)}deg)`;
     });

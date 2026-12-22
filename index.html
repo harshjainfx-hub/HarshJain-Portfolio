@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Amita:wght@700&family=Khand:wght@600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/harsh-1200.webp" imagesrcset="img/harsh-720.webp 720w, img/harsh-1200.webp 1200w" imagesizes="(max-width: 60rem) 280px, 520px" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=82">
+  <link rel="stylesheet" href="css/style.css?v=85">
 </head>
 <body>
   <a class="skip" href="#about">Skip to the intro</a>
@@ -38,7 +38,7 @@
           <li><a href="#feature">Brand film</a></li>
           <li><a href="#reels">Reels</a></li>
           <li><a href="#gallery">Posters</a></li>
-          <li><a href="#credits">Credits</a></li>
+          <li><a href="#credits">Experience</a></li>
           <li><a class="masthead__email" href="mailto:harshjainfx@gmail.com">Email Harsh</a></li>
         </ul>
       </nav>
@@ -68,6 +68,7 @@
           <div class="stamp stamp--hero" aria-hidden="true"><span>Video editor</span><span lang="hi">संपादक</span></div>
         </div>
       </div>
+      <a class="godown" href="#about" aria-label="Scroll down to About"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></a>
       <div class="billing">
         <ul class="container billing__list" translate="no" aria-label="Brands I have edited for">
           <li>Flint Media</li><li>LyfeCity</li><li>Seasons</li><li>Food Square</li><li>Chowk</li>
@@ -159,16 +160,20 @@
         <li class="reel"><button class="reel__play" type="button" data-src="media/reels/seasons-28.mp4" data-preview="media/reels/seasons-28-preview.mp4" aria-label="Play the fourth Seasons reel, 43 seconds"><span class="reel__frame"><img src="media/reels/seasons-28.webp" width="720" height="1280" alt="" loading="lazy"></span><span class="tag"><b>Seasons</b><span class="num">0:43</span></span></button></li>
       </ul>
       <p class="nowshowing" aria-hidden="true"><span class="nowshowing__mask nowshowing__brand"><span></span></span><span class="nowshowing__mask nowshowing__meta"><span></span></span></p>
+      <a class="godown" href="#interval" aria-label="Scroll down to the interval"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></a>
     </section>
 
     <!-- 4. Interval: the type moment -->
-    <section class="screen interval" aria-labelledby="interval-title">
+    <section class="screen interval" id="interval" aria-labelledby="interval-title">
       
       <div class="interval__mandala" aria-hidden="true"></div>
       <div class="container interval__stack">
         <div class="head head--centre"><h2 id="interval-title" class="interval__title" aria-label="Interval"><span class="mix"><span class="mix__lat">Inter</span><span lang="hi">वल</span></span></h2><span class="flank flank--l" aria-hidden="true"></span><span class="flank flank--r" aria-hidden="true"></span></div>
         <p class="interval__line">Between edits I design posters and take photographs. A few hang below; the rest live on Instagram.</p>
-        <a class="btn btn--dark" href="https://www.instagram.com/hharsh_fx">See them on Instagram</a>
+        <div class="interval__actions">
+          <a class="btn btn--ink" href="#gallery">Have a peek</a>
+          <a class="btn btn--dark" href="https://www.instagram.com/hharsh_fx">See them on Instagram</a>
+        </div>
       </div>
     </section>
 
@@ -203,14 +208,14 @@
       <div class="container credits__grid">
         <div class="credits__bill">
           <div class="weave" aria-hidden="true"><span></span><span></span></div>
-          <div class="head"><h2 id="credits-title" class="title" aria-label="Three studios, four brands">Three <span class="mix"><span lang="hi">स्टू</span><span class="mix__lat">dios</span></span>, four brands</h2></div>
+          <div class="head"><h2 id="credits-title" class="title" aria-label="Work experience">Work <span class="mix"><span lang="hi">एक्स</span><span class="mix__lat">perience</span></span></h2></div>
           <span class="dotline" aria-hidden="true"></span>
-          <p class="credits__bio">Two internships, and now a video editor at Flint Media.</p>
+          <p class="credits__bio">Video editor at Flint Media, cutting reels for four brands. Before that, two editing internships.</p>
         </div>
         <dl class="roll">
+          <div><dt>Video editor, now</dt><dd translate="no">Flint Media</dd></div>
           <div><dt>Video editor intern</dt><dd translate="no">Monk Media One</dd></div>
           <div><dt>Video editing intern</dt><dd translate="no">OrgLife</dd></div>
-          <div><dt>Video editor, now</dt><dd translate="no">Flint Media</dd></div>
           <div><dt>Reels for homes, at Flint Media</dt><dd translate="no">LyfeCity, Seasons</dd></div>
           <div><dt>Reels for food, at Flint Media</dt><dd translate="no">Food Square, Chowk</dd></div>
           <div><dt>Crafts</dt><dd>Video editing, motion design, poster design</dd></div>
@@ -259,6 +264,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=82" defer></script>
+  <script src="js/main.js?v=85" defer></script>
 </body>
 </html>
