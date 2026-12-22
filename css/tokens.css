@@ -1,0 +1,52 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.5rem, 4.5vw + 0.5rem, 4.5rem); --text-display: clamp(3rem, 6vw + 1rem, 6.5rem);
+  --text-section: clamp(2.5rem, 3.6vw + 1rem, 5rem); --text-title: clamp(1.375rem, 0.9vw + 0.875rem, 1.875rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-poster: clamp(4.5rem, 11vw, 10.5rem); --text-hindi: clamp(2.25rem, 4.6vw, 4.5rem); --text-giant: clamp(5rem, 16vw, 15rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --nav-h: 72px;
+
+  /* Full palette, Indian poster maximalism. Each section owns one field colour; marigold is the shared signal; cobalt is Harsh's own (his portrait). */
+  --color-paper: oklch(95% 0.03 90); --color-paper-2: oklch(91% 0.045 86); --color-paper-3: oklch(87% 0.06 84);
+  --color-ink: oklch(23% 0.06 30); --color-ink-2: oklch(33% 0.08 30); --color-muted: oklch(44% 0.07 35);
+  --color-rule: oklch(76% 0.07 70);
+  --color-accent: oklch(86% 0.17 90); --color-accent-ink: oklch(24% 0.07 30); --color-focus: oklch(88% 0.19 92);
+  --color-sindoor: oklch(55% 0.215 29); --color-sindoor-2: oklch(48% 0.2 28); --color-sindoor-3: oklch(42% 0.18 27);
+  --color-saffron: oklch(70% 0.19 52); --color-saffron-2: oklch(63% 0.19 48);
+  --color-rani: oklch(57% 0.235 356); --color-rani-2: oklch(50% 0.22 356);
+  --color-cobalt: oklch(46% 0.245 266); --color-cobalt-2: oklch(40% 0.23 266); --color-cobalt-3: oklch(52% 0.22 266); --color-cobalt-deep: oklch(27% 0.17 266); --color-cobalt-deep-2: oklch(33% 0.2 266);
+  --color-leaf: oklch(44% 0.11 155); --color-leaf-2: oklch(39% 0.1 155); --color-leaf-deep: oklch(27% 0.08 155);
+  --color-marigold-2: oklch(76% 0.16 80);
+  --color-on-field: oklch(96% 0.03 90);
+  --color-grid: oklch(56% 0.2 266 / 0.45);
+  --color-scrim: oklch(16% 0.05 30 / 0.88);
+
+  /* Paper grain (from MotionSites "VHS Archive"): fractal noise tinted warm grey, for the cream About sheet */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --font-display: "Khand", ui-sans-serif, system-ui, sans-serif; --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Khand", ui-sans-serif, system-ui, sans-serif; --font-feature: "Rakkas", ui-serif, serif; --font-mark: "Amita", ui-serif, serif;
+  --radius-card: 0px; --radius-pill: 999px; --radius-arch: 999px 999px 0 0; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: 0em;
+  --band: 32px;
+
+  /* Patterns: alpha masks painted by colour tokens. Mandala, block-print tile, buti, toran scallop. */
+  --mask-solid: linear-gradient(black, black);
+  --mask-halftone: radial-gradient(circle, black 0 0.9px, transparent 1.3px) 0 0 / 4px 4px;
+  --mask-fade: radial-gradient(closest-side, black 60%, transparent 100%);
+  --motif-buti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M16 4l8 12-8 12-8-12zM16 12a4 4 0 1 0 0 8a4 4 0 1 0 0-8z'/%3E%3Ccircle cx='0' cy='0' r='3.5'/%3E%3Ccircle cx='32' cy='0' r='3.5'/%3E%3Ccircle cx='0' cy='32' r='3.5'/%3E%3Ccircle cx='32' cy='32' r='3.5'/%3E%3C/svg%3E");
+  --motif-toran: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v4a16 16 0 0 1-32 0z'/%3E%3Ccircle cx='16' cy='26' r='3'/%3E%3C/svg%3E");
+  --motif-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6c5 9 5 17 0 26c-5-9-5-17 0-26zM32 58c-5-9-5-17 0-26c5 9 5 17 0 26zM6 32c9-5 17-5 26 0c-9 5-17 5-26 0zM58 32c-9 5-17 5-26 0c9-5 17-5 26 0z'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M0 0h10a10 10 0 0 1-10 10zM64 0v10a10 10 0 0 1-10-10zM0 64v-10a10 10 0 0 1 10 10zM64 64h-10a10 10 0 0 1 10-10z'/%3E%3C/svg%3E");
+  --motif-mandala: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Cg fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle r='96'/%3E%3Ccircle r='90'/%3E%3Ccircle r='62'/%3E%3Ccircle r='34'/%3E%3Ccircle r='12'/%3E%3C/g%3E%3Cg id='p'%3E%3Cpath d='M0-34c7-10 7-20 0-28c-7 8-7 18 0 28z'/%3E%3Cpath fill='none' stroke='black' stroke-width='1.6' d='M0-62c14-8 20-18 18-28M0-62c-14-8-20-18-18-28'/%3E%3Ccircle cy='-76' r='3'/%3E%3Ccircle cy='-93' r='2'/%3E%3C/g%3E%3Cuse href='%23p' transform='rotate(22.5)'/%3E%3Cuse href='%23p' transform='rotate(45)'/%3E%3Cuse href='%23p' transform='rotate(67.5)'/%3E%3Cuse href='%23p' transform='rotate(90)'/%3E%3Cuse href='%23p' transform='rotate(112.5)'/%3E%3Cuse href='%23p' transform='rotate(135)'/%3E%3Cuse href='%23p' transform='rotate(157.5)'/%3E%3Cuse href='%23p' transform='rotate(180)'/%3E%3Cuse href='%23p' transform='rotate(202.5)'/%3E%3Cuse href='%23p' transform='rotate(225)'/%3E%3Cuse href='%23p' transform='rotate(247.5)'/%3E%3Cuse href='%23p' transform='rotate(270)'/%3E%3Cuse href='%23p' transform='rotate(292.5)'/%3E%3Cuse href='%23p' transform='rotate(315)'/%3E%3Cuse href='%23p' transform='rotate(337.5)'/%3E%3Cg id='q'%3E%3Cpath d='M0-12c4-6 4-14 0-22c-4 8-4 16 0 22z'/%3E%3C/g%3E%3Cuse href='%23q' transform='rotate(45)'/%3E%3Cuse href='%23q' transform='rotate(90)'/%3E%3Cuse href='%23q' transform='rotate(135)'/%3E%3Cuse href='%23q' transform='rotate(180)'/%3E%3Cuse href='%23q' transform='rotate(225)'/%3E%3Cuse href='%23q' transform='rotate(270)'/%3E%3Cuse href='%23q' transform='rotate(315)'/%3E%3C/svg%3E");
+
+  /* More patterns, one per screen: jaali lattice, paisley boota, arch windows, truck-art bunting, chevrons; the cusped Mughal arch is a shape. */
+  --motif-jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='none' stroke='black' stroke-width='2.5' d='M20 2L38 20L20 38L2 20Z'/%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='40' cy='0' r='4'/%3E%3Ccircle cx='0' cy='40' r='4'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3C/svg%3E");
+  --motif-paisley: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath fill-rule='evenodd' d='M24 8c10 0 17 8 17 18c0 14-12 24-26 26c5-5 7-11 5-17c-7-1-12-6-12-12c0-8 7-15 16-15zM24 18a5 5 0 1 0 0 10a5 5 0 1 0 0-10z'/%3E%3Ccircle cx='54' cy='50' r='3'/%3E%3Ccircle cx='54' cy='60' r='3'/%3E%3Ccircle cx='44' cy='55' r='3'/%3E%3Ccircle cx='64' cy='55' r='3'/%3E%3Ccircle cx='54' cy='55' r='2'/%3E%3C/svg%3E");
+  --motif-arches: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Cpath fill='none' stroke='black' stroke-width='2.5' d='M8 62V30C8 22 12 18 16 17C17 11 21 8 24 4C27 8 31 11 32 17C36 18 40 22 40 30V62Z'/%3E%3Cpath d='M24 34l5 7l-5 7l-5-7z'/%3E%3C/svg%3E");
+  --motif-bunting: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32L16 20z'/%3E%3Ccircle cx='16' cy='26' r='2.5'/%3E%3C/svg%3E");
+  --motif-kalash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Ccircle cx='30' cy='13' r='9'/%3E%3Cpath d='M30 24C20 17 9 19 2 27C12 30 22 29 30 24zM30 24C40 17 51 19 58 27C48 30 38 29 30 24z'/%3E%3Crect x='22' y='24' width='16' height='8' rx='2'/%3E%3Crect x='15' y='31' width='30' height='5' rx='2.5'/%3E%3Cpath fill-rule='evenodd' d='M30 36C46 36 54 47 54 57C54 68 44 74 30 74C16 74 6 68 6 57C6 47 14 36 30 36zM30 51a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM16 53.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM44 53.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM10 46h40v2H10z'/%3E%3Crect x='20' y='74' width='20' height='5' rx='1'/%3E%3C/svg%3E");
+  --shape-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 125V46C0 35 8 29 16 27C18 17 28 12 36 11C40 5 46 1 50 0C54 1 60 5 64 11C72 12 82 17 84 27C92 29 100 35 100 46V125Z'/%3E%3C/svg%3E");
+}
