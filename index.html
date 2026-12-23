@@ -2,6 +2,9 @@
 <html lang="en" data-type="service">
 <head>
   <meta charset="utf-8">
+  <!-- Only this site's own files and Google Fonts may load. If the one-line script below changes, its sha256 here must change too -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harsh Jain, video editor at Flint Media</title>
   <meta name="description" content="Harsh Jain edits reels and brand films at Flint Media.">
@@ -23,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Amita:wght@700&family=Khand:wght@600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/harsh-1200.webp" imagesrcset="img/harsh-720.webp 720w, img/harsh-1200.webp 1200w" imagesizes="(max-width: 60rem) 280px, 520px" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=90">
+  <link rel="stylesheet" href="css/style.css?v=91">
 </head>
 <body>
   <a class="skip" href="#about">Skip to the intro</a>
@@ -122,7 +125,7 @@
         </div>
         <div class="feature__screen">
           <div class="tileframe">
-            <video class="feature__video" controls playsinline preload="none" poster="media/reels/flint-media.webp" width="1280" height="720" aria-label="Flint Media brand film, 1 minute 48 seconds">
+            <video class="feature__video" controls controlslist="nodownload" playsinline preload="none" poster="media/reels/flint-media.webp" width="1280" height="720" aria-label="Flint Media brand film, 1 minute 48 seconds">
               <source src="media/reels/flint-media.mp4" type="video/mp4">
             </video>
           </div>
@@ -195,9 +198,9 @@
           <li class="slot slot--poster"><button class="slot__open" type="button" data-full="media/posters/poster-4.webp" aria-label="Open the Peace poster full size"><img src="media/posters/poster-4-540.webp" srcset="media/posters/poster-4-540.webp 540w, media/posters/poster-4.webp 1080w" sizes="(max-width: 60rem) 45vw, 320px" width="1080" height="1600" loading="lazy" decoding="async" alt="Peace poster: a figure sitting by a lake at sunset, with film-burn light leaks"></button></li>
           <!-- slot: poster 5, portrait 4:5, media/posters/poster-5.webp -->
           <li class="slot slot--poster"><button class="slot__open" type="button" data-full="media/posters/poster-5.webp" aria-label="Open the Into the Mind of Creatives poster full size"><img src="media/posters/poster-5-540.webp" srcset="media/posters/poster-5-540.webp 540w, media/posters/poster-5.webp 1080w" sizes="(max-width: 60rem) 45vw, 320px" width="1080" height="1350" loading="lazy" decoding="async" alt="Into the Mind of Creatives, a short film poster: a mossy cube in a blue sky, a pixel cursor above and a hand reaching up from below"></button></li>
-          <!-- photo: photo-1, from D:/photography/Dada harir stepwell/Edited -->
+          <!-- photo: photo-1 -->
           <li class="slot slot--photo"><button class="slot__open" type="button" data-full="media/photos/photo-1.webp" aria-label="Open the stepwell photograph full size"><img src="media/photos/photo-1-900.webp" srcset="media/photos/photo-1-900.webp 900w, media/photos/photo-1.webp 1800w" sizes="(max-width: 60rem) 90vw, 640px" width="1800" height="1350" loading="lazy" decoding="async" alt="Dada Harir stepwell: golden stone walls lead down the steps to a pavilion where one person in red stands, under a blue sky"></button></li>
-          <!-- photo: photo-2, from D:/photography/Dada harir stepwell/Edited -->
+          <!-- photo: photo-2 -->
           <li class="slot slot--photo"><button class="slot__open" type="button" data-full="media/photos/photo-2.webp" aria-label="Open the light beam photograph full size"><img src="media/photos/photo-2-900.webp" srcset="media/photos/photo-2-900.webp 900w, media/photos/photo-2.webp 1800w" sizes="(max-width: 60rem) 90vw, 640px" width="1800" height="1350" loading="lazy" decoding="async" alt="Inside Dada Harir stepwell: a shaft of sunlight cuts through rows of carved pillars that repeat into the dark"></button></li>
         </ul>
       </div>
@@ -259,11 +262,11 @@
   </dialog>
   <dialog class="player reel-player" aria-label="Reel player">
     <div class="player__body">
-      <video class="player__video" controls playsinline></video>
+      <video class="player__video" controls controlslist="nodownload" playsinline></video>
       <button class="btn btn--line player__close" type="button" data-close>Close</button>
     </div>
   </dialog>
 
-  <script src="js/main.js?v=90" defer></script>
+  <script src="js/main.js?v=91" defer></script>
 </body>
 </html>

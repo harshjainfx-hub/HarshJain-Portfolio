@@ -14,7 +14,7 @@
 /* Hallmark · waive 59 · six full-screen sections · every section is one full-bleed screen of its own colour; the gap is the colour change, not spacing */
 /* Hallmark · dismissed F4 · .btn--ink is the primary button on the marigold Interval, where the marigold .btn--primary would vanish */
 /* Hallmark · waive 28b · the dialog player video is filled on demand from a reel button · it sits below the fold, opens on click and is never the LCP */
-@import url("./tokens.css?v=90");
+@import url("./tokens.css?v=91");
 @import url("./base.css?v=26");
 
 html { scroll-padding-top: calc(var(--nav-h) + var(--space-md)); -webkit-tap-highlight-color: transparent; }
@@ -518,6 +518,9 @@ a, button { touch-action: manipulation; }
   .hero__line { max-width: none; font-size: var(--text-md); }
   .stamp--hero { width: 88px; font-size: var(--text-sm); }
 }
+
+/* Harsh's work: no long-press "save image" sheet on iPhones, no selecting or dragging pictures out (main.js blocks the menus) */
+img, video { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 
 /* ---------- Section cursors: one mouse cursor whose style changes with the section (built in main.js) ----------
    about (the introduction): an edit playhead with a running timecode · landing, contact, nav, footer: a bindi

@@ -30,6 +30,7 @@ document.querySelectorAll('.reel__play').forEach((btn) => {
     stop();
     pv.src = btn.dataset.src;
     pv.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^Play /, ''));
+    document.querySelector('.feature__video')?.pause();   // never two soundtracks at once
     dlg.showModal();
     pv.play().catch(() => {});
   });
@@ -624,6 +625,15 @@ document.querySelectorAll('a[href^="mailto:"]').forEach((a) => a.addEventListene
   const ok = await copyText(address);
   say(ok ? `Email copied: ${address}` : `Email: ${address}`);
 }));
+
+// ---------- Keep the work from being saved casually ----------
+// Blocks the right-click and long-press menus, dragging a picture out, and "save page". It deters, it can't prevent:
+// anything a browser can show can still be captured with developer tools or a screen recording.
+const WORK = 'img, video, .reel, .slot, .orbit, .feature__screen, .hero__panel, .player';
+['contextmenu', 'dragstart'].forEach((type) => document.addEventListener(type, (e) => {
+  if (e.target instanceof Element && e.target.closest(WORK)) e.preventDefault();
+}));
+addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') e.preventDefault(); });
 
 // ---------- Section cursors: the mouse cursor changes style per section (styles in style.css) ----------
 if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
